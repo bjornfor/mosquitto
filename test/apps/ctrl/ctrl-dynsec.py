@@ -32,7 +32,7 @@ def ctrl_dynsec_cmd(args, ports, response=None, input=None):
         if mosq_test.check_features(["WITH_TLS"]):
             opts += ["--cafile", f"{ssl_dir}/all-ca.crt"]
 
-    proc = subprocess.run([mosq_test.get_build_root()+"/apps/mosquitto_ctrl/mosquitto_ctrl"]
+    proc = subprocess.run([Path(mosq_test.get_build_root(), 'apps', 'mosquitto_ctrl', mosq_test.get_build_type(), 'mosquitto_ctrl')]
                     + opts + ["dynsec"] + args,
                     env=env, capture_output=True, encoding='utf-8', timeout=2, input=input)
 
@@ -76,7 +76,7 @@ try:
     # If we're root, set file ownership to "nobody", because that is the user
     # the broker will change to.
     os.chown(f"{ports[0]}/dynamic-security.json", 65534, 65534)
-except PermissionError:
+except (AttributeError, PermissionError):
     pass
 
 ctrl_dynsec_file_cmd(["help"], ports) # get the help, don't check the response though
