@@ -10,7 +10,7 @@ mosq_test.require_features(["WITH_BROKER", "WITH_CONTROL", "WITH_PLUGINS", "WITH
 def write_config(filename, ports):
     with open(filename, 'w') as f:
         f.write(f"global_plugin {mosq_paths.plugin_dynamic_security}\n")
-        f.write(f"plugin_opt_config_file {Path(ports[0], "dynamic-security.json")}\n")
+        f.write(f"plugin_opt_config_file {Path(str(ports[0]), 'dynamic-security.json')}\n")
         f.write("allow_anonymous false\n")
         f.write(f"listener {ports[0]}\n")
         f.write(f"listener {ports[1]}\n")
@@ -46,7 +46,7 @@ def ctrl_dynsec_cmd(args, ports, response=None, input=None):
         raise ValueError(args)
 
 def ctrl_dynsec_file_cmd(args, ports, response=None):
-    opts = ["-f", f"{ports[0]}/dynamic-security.json"]
+    opts = ["-f", Path(str(ports[0]), "dynamic-security.json")]
 
     proc = subprocess.run([mosq_paths.mosquitto_ctrl]
                     + opts + ["dynsec"] + args,
@@ -71,11 +71,11 @@ if not os.path.exists(str(ports[0])):
     os.mkdir(str(ports[0]))
 
 # Generate initial dynsec file
-ctrl_dynsec_cmd(["init", Path(ports[0], "dynamic-security.json"), "admin", "admin"], ports)
+ctrl_dynsec_cmd(["init", Path(str(ports[0]), "dynamic-security.json"), "admin", "admin"], ports)
 try:
     # If we're root, set file ownership to "nobody", because that is the user
     # the broker will change to.
-    os.chown(Path(ports[0], "dynamic-security.json"), 65534, 65534)
+    os.chown(Path(str(ports[0]), "dynamic-security.json"), 65534, 65534)
 except (AttributeError, PermissionError):
     pass
 

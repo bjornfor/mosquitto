@@ -87,7 +87,7 @@ int main(int argc, char *argv[])
 #ifdef WIN32
 		Sleep(50);
 #else
-		struct timespec tv = { 0, 50e6 };
+		struct timespec tv = { 0, 50000000 };
 		nanosleep(&tv, NULL);
 #endif
 	}

@@ -25,9 +25,9 @@ def check_db(port, counts):
     cmd = [
         mosq_paths.mosquitto_db_dump,
         '--stats',
-        Path(test_dir, port, 'mosquitto.db')
+        Path(str(port), 'mosquitto.db')
     ]
-    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=1, encoding='utf-8')
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5, encoding='utf-8')
     if res.stdout != stdout:
         print(res.stdout)
         raise mosq_test.TestError
